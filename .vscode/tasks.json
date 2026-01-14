@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "n8n: Backup (Docker)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ./backup.ps1",
+      "problemMatcher": [],
+      "presentation": {
+         "reveal": "silent" 
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "n8n: Restore (Docker)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ./restore.ps1",
+      "problemMatcher": [],
+      "presentation": {
+         "reveal": "always" 
+      }
+    },
+    {
+      "label": "n8n: Backup (Shell)",
+      "type": "shell",
+      "command": "./backup.sh",
+      "windows": {
+        "command": "bash ./backup.sh"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      }
+    },
+    {
+      "label": "n8n: Restore (Shell)",
+      "type": "shell",
+      "command": "./restore.sh",
+      "windows": {
+        "command": "bash ./restore.sh"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always"
+      }
+    }
+  ]
+}
